@@ -11,6 +11,9 @@ email: payload.email,
 address: payload.address,
 phone: payload.phone,
 favorite: payload.favorite,
+
+hasHobby: payload.hasHobby,
+hobbies: payload.hobbies,
 };
 // Remove undefined fields
 Object.keys(contact).forEach(
@@ -22,7 +25,10 @@ async create(payload) {
 const contact = this.extractConactData(payload);
 const result = await this.Contact.findOneAndUpdate(
     contact,
-    { $set: { favorite: contact.favorite === true } },
+    { $set: { 
+        favorite: contact.favorite === true,
+        hasHobby: contact.hasHobby === true,
+        hobbies: contact.hobbies || [], }, },
     { returnDocument: "after", upsert: true }
     );
 return result;
